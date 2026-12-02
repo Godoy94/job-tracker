@@ -88,6 +88,16 @@ Abre em <http://localhost:5174>.
 
 `npm run build` em cada pasta gera o pacote de produção.
 
+## Testes
+
+`npm test` em cada pasta roda a suíte uma vez e termina.
+
+Os testes de domínio exercitam o filtro (texto, acento, modelo, senioridade e tecnologia), a leitura da Remotive, o texto seguro, as datas e a candidatura: salvar, avançar, editar, validar, contar e persistir. Os testes de componente percorrem o que a pessoa faz na tela. A lista mostra o conjunto de exemplo, filtra, esvazia quando nada combina e salva uma vaga. O detalhe abre uma vaga de exemplo, uma vaga que não existe e uma vaga vinda da API. O quadro começa vazio, avança o status até a oferta, recusa data e anotação inválidas, remove a candidatura e ainda mostra um registro cuja vaga saiu da lista. O botão de tema e o contador de salvas entram nessa leva.
+
+A consulta à Remotive entra com uma resposta fixa, ou com uma falha de propósito, para o resultado não depender da rede. Os três estados aparecem: carregando, resposta e erro.
+
+No GitHub Actions, o workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) faz o mesmo nas três pastas: instala com `npm ci`, roda o lint quando a pasta tem esse script, gera o build e executa os testes. O lint automatizado está na versão React (`npm run lint`). O build do Vue também checa os tipos.
+
 ## Deploy na Vercel
 
 Cada pasta é um projeto. Na Vercel, o **Root Directory** é a pasta daquela versão. O `vercel.json` de cada uma reescreve as rotas da SPA para `index.html`, e o `package.json` pede Node `22.x` em `engines`.
@@ -107,7 +117,7 @@ A regra de negócio é a mesma nos três: filtro, leitura da Remotive, texto seg
 | Estado | Serviço `Tracker` com `signal`, `computed` e `effect`. O `effect` grava as candidaturas e aplica o tema. | Store externa lida com `useSyncExternalStore`. O snapshot é imutável e cada ação persiste no `localStorage`. | Pinia em setup store: `ref`, `computed` e `watch` para persistir e trocar o tema. |
 | Rotas | `provideRouter`, `routerLink`, `routerLinkActive` e `ActivatedRoute`, com o parâmetro convertido em signal por `toSignal`. | React Router: `BrowserRouter`, `Routes`, `NavLink`, `useParams` e `useSearchParams`. | Vue Router: `createRouter`, `RouterLink`, `useRoute` e `useRouter`. |
 | Formulários | Reactive Forms. A busca e o editor da candidatura usam `FormBuilder`, `formControlName` e `Validators`. O `valueChanges` da busca vira signal. | Inputs controlados, com o valor no estado do componente. | `v-model` na busca, nos filtros e no editor da candidatura. |
-| Testes | Vitest via `ng test`, com TestBed no componente da lista e testes diretos das funções de domínio. | Vitest e Testing Library, na lista e nas funções de domínio. | Vitest e Vue Test Utils, na lista e nas funções de domínio. |
+| Testes | Vitest via `ng test`, com TestBed nas telas e testes diretos das funções de domínio. | Vitest e Testing Library, nas telas e nas funções de domínio. | Vitest e Testing Library, nas telas e nas funções de domínio. |
 
 ## Autor
 
